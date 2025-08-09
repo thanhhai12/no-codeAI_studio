@@ -1,0 +1,12 @@
+[
+    {"City": "New York", "Date": "2024-08-01", "Temperature": 30, "Humidity": 65, "Condition": "Sunny"},
+    {"City": "Los Angeles", "Date": "2024-08-01", "Temperature": 28, "Humidity": 60, "Condition": "Cloudy"},
+    {"City": "Chicago", "Date": "2024-08-01", "Temperature": 25, "Humidity": 70, "Condition": "Rainy"},
+    {"City": "Houston", "Date": "2024-08-01", "Temperature": 33, "Humidity": 55, "Condition": "Sunny"},
+    {"City": "Phoenix", "Date": "2024-08-01", "Temperature": 40, "Humidity": 20, "Condition": "Sunny"},
+    {"City": "Philadelphia", "Date": "2024-08-01", "Temperature": 29, "Humidity": 80, "Condition": "Thunderstorm"},
+    {"City": "San Antonio", "Date": "2024-08-01", "Temperature": 34, "Humidity": 50, "Condition": "Partly Cloudy"},
+    {"City": "San Diego", "Date": "2024-08-01", "Temperature": 27, "Humidity": 65, "Condition": "Cloudy"},
+    {"City": "Dallas", "Date": "2024-08-01", "Temperature": 31, "Humidity": 60, "Condition": "Sunny"},
+    {"City": "San Jose", "Date": "2024-08-01", "Temperature": 26, "Humidity": 55, "Condition": "Sunny"}
+]

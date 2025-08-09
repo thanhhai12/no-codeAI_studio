@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>J-soft DataLake</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="logo.png" alt="J-soft Logo">
+            </div>
+            <button class = "menu-button" id = "menuButton" >
+                <div class = "menu-line"></div>
+                <div class = "menu-line"></div>
+                <div class = "menu-line"></div>
+            </button>
+            <div class = "platform-name"><h1><strong>Digital Data Platform</strong><br><div class = "workspace-name"><h1><strong>DE Workspace</strong></h1></div></div>
+            <div class="search-box">
+                <input type="text" placeholder="        search All"></div> 
+            <div class="header-icons">
+                <img src="noti.png" alt="Notifications" class="header-icon">
+                <img src="chat-bot.jpg" alt="Chat Bot" class="header-icon">
+                <img src="account.jpg" alt="Account" class="header-icon account-icon">              
+            </div>
+        </header>
+        <div class="banner">
+            <div class="banner-text">
+                <h1><strong>Seeking for your Data</strong><br><strong>In</strong> DataLake</h1>
+            </div>
+            <div class="banner-empty"></div>
+        </div>
+        <main>
+            <aside>
+                <button id="selectDataBtn">Select Data Information<span class = "checkmark" id = "selectDataCheck" style = "float:right"> ☐ </span></button>
+                <button id="previewBtn">Preview<span class = "checkmark" id = "previewCheck" style = "float:right"> ☐ </span></button>    
+                <button id="uploadBtn">Upload Data<span class = "checkmark" id = "uploadCheck" style = "float:right"> ☐ </span></button>
+                <button id="dataInsightBtn">Data Insight<span class = "checkmark" id = "dataInsightCheck" style = "float:right"> ☐ </span></button>
+                <button id="dataVisualizationBtn">Data Visualization<span class = "checkmark" id = "dataInsightCheck" style = "float:right"> ☐ </span></button>
+                <button id="pipelineBtn">Data Pipeline<span class="checkmark" id = "pipelineCheck" style="float:right"> ☐ </span></button>
+                <button id="autoAIBtn">Automated Machine Learning<span class="checkmark" id = "autoAICheck" style="float:right"> ☐ </span></button>
+                <button id="runSumBtn">Run Summary<span class="checkmark" id = "runCheck" style="float:right"> ☐ </span></button>
+            </aside>
+            <section class="info-popup" id="infoPopup">
+                <h2>Information</h2>
+                <form id="dataForm">    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataName">Data Name <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="dataName" name="dataName" class="small-input" placeholder="Enter Data Name">
+                        </div>                        
+                        <div class="form-group">
+                            <label for="fileSize">File Size <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="fileSize" name="fileSize" class="small-input" placeholder="Enter File Size">
+                        </div>
+                        <div class="form-group">
+                            <label for="groupData">Group <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="groupData" name="groupData" class="small-input" placeholder="Enter Group">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="category" name="category" class="small-input" placeholder="Enter Category">
+                        </div>
+                        <div class="form-group">
+                            <label for="contentType">Content Type <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="contentType" name="contentType" class="small-input" placeholder="Enter Content Type">
+                        </div>
+                        <div class="form-group">
+                            <label for="version">Version  <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="version" name="version" class="small-input" placeholder="Enter Version">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="unknown3">Unknown X</label>
+                            <input type="text" id="unknown3" name="unknown3" class="small-input" placeholder="Enter Unknown 3">
+                        </div>
+                        <div class="form-group">
+                            <label for="owner">Owner <span style="color: rgb(255, 38, 0);">*</span></label>
+                            <input type="text" id="owner" name="owner" class="small-input" placeholder="Enter Owner">
+                        </div>
+                        <div class="form-group">
+                            <label for="unknown4">Unknown Y</label>
+                            <input type="text" id="unknown4" name="unknown4" class="small-input" placeholder="Enter Unknown 4">
+                        </div>
+                    </div>
+                </form>
+                <h2>Unknown</h2>
+                <form id="unknownForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="unknown1">Unknown 1</label>
+                            <input type="text" id="unknown1" name="unknown1" class="small-input" placeholder="Enter Unknown 1">
+                        </div>
+                        <div class="form-group">
+                            <label for="unknown2">Unknown 2</label>
+                            <input type="text" id="unknown2" name="unknown2" class="small-input" placeholder="Enter Unknown 2">
+                        </div>
+                        <div class="form-group">
+                            <label for="unknown2">Unknown 3</label>
+                            <input type="text" id="unknown2" name="unknown2" class="small-input" placeholder="Enter Unknown 2">
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <section id="dataDisplay" class="data-display">
+            </section>
+            <section class="upload-data" id="uploadData" style="display: none;">
+                <div class="upload-preview">
+                    <img src="upload_icon_large.png" alt="Upload Data">
+                    <h3>Upload Data</h3>
+                    <p>Select your own option to upload Data, i.e from Local, Docker, AI, Curl or others</p>
+                    <button type="button" id="uploadFilesBtn" class="upload-files-btn">Upload Files</button>
+                </div>
+            </section>
+          
+            <div id="pipelineModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Data Pipeline MySQL</h2>
+                        <div class="modal-buttons">
+                            <button id="getResultBtn" class="primary-button"> ▷ </button>
+                            <span class="close">&times;</span>
+                        </div>
+                    </div>
+                    <div class="workspace">
+                        <div id="codeEditor" contenteditable="true" class="code-editor"></div>
+                    </div>
+                    <div class="results">
+                        <div class="table-container">
+                            <table id="resultsTable">
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             
+            <div class="overlayx" id="radialMenuOverlay">
+                <div class="cssplay-menu">
+                    <div>
+                      <input type="radio" id="c1" name="segment" checked="checked">
+                      <input type="radio" id="c2" name="segment">
+                      <input type="radio" id="c3" name="segment">
+                      <input type="radio" id="c4" name="segment">
+                      <input type="radio" id="c5" name="segment">
+                      <input type="radio" id="c6" name="segment">
+                      <input type="radio" id="c7" name="segment">
+                      <input type="radio" id="c8" name="segment">
+                      <input type="radio" id="c9" name="segment">
+                      <input type="checkbox" id="toggle" checked="checked">
+                      <div class="holder">
+                        <div class="segment">
+                            <label for="c1"><span>AI</span></label>
+                            <label for="c2"><span>Data Analysis</span></label>
+                            <label for="c3"><span>unknown</span></label>
+                            <label for="c4"><span>unknown</span></label>
+                            <label for="c5"><span>unknown</span></label>
+                            <label for="c6"><span>unknown</span></label>
+                            <label for="c7"><span>unknown</span></label>
+                            <label for="c8"><span>unknown</span></label>
+                            <label for="c9"><span>unknown</span></label>
+                        </div>
+                        <div class="curve-lower">
+                          <div class="curve"></div>
+                        </div>
+                        <div class="curve-upper"></div>
+                        <label for="toggle" class="center">
+                          <div class="center-text">
+                            <div class="menu-title">HD InforSystem</div>
+                            <div class="exit-instruction">Click [here] to select</div>
+                          </div>
+                        </label>
+                      </div>
+                      <div class="sub">
+                        <dl>
+                          <dt>DESCRIPTION #1</dt>
+                          <dd><a href="#url">Item #1.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #2</dt>
+                          <dd><a href="#url">Item #2.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #3</dt>
+                          <dd><a href="#url">Item #3.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #4</dt>
+                          <dd><a href="#url">Item #4.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #5</dt>
+                          <dd><a href="#url">Item #5.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #6</dt>
+                          <dd><a href="#url">Item #6.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #7</dt>
+                          <dd><a href="#url">Item #7.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #8</dt>
+                          <dd><a href="#url">Item #8.1</a></dd>
+                        </dl>
+                        <dl>
+                          <dt>DESCRIPTION #9</dt>
+                          <dd><a href="#url">Item #9.1</a></dd>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>                
+            </div>
+
+            
+            <div class="overlays">
+                <section class="upload-popup" id="uploadPopup" style="display: none;">
+                    <button class="exit-button" id="exitUpBtn"><img src="exit.png" alt="Data icon" class ="exit-icon"></button>
+                    <h2>Select an option to upload Data</h2>
+                    <div class="upload-options">
+                        <div class="upload-row">
+                            <button type="button" id="uploadFileLocalBtn" class="upload-option">
+                                <img src="upload_icon.png" alt="Upload File from Local">
+                                <span>Upload File from Local</span>
+                            </button>
+                            <button type="button" class="upload-option">
+                                <img src="docker_icon.png" alt="Upload by docker push">
+                                <span>Upload by docker push</span>
+                            </button>
+                            <button type="button" class="upload-option">
+                                <img src="artifactory_icon.png" alt="Artifactory replication">
+                                <span>Artifactory replication</span>
+                            </button>
+                        </div>
+                        <div class="upload-row">
+                            <button type="button" class="upload-option">
+                                <img src="curl_icon.png" alt="Curl Command (Minio / Jfrog)">
+                                <span>Curl Command (Minio / Jfrog)</span>
+                            </button>
+                            <button type="button" class="upload-option">
+                                <img src="client_icon.png" alt="Upload by Client">
+                                <span>Upload by Client</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" style="display:none;" />
+                </section> 
+            </div>
+
+
+            <section class="data-insight-popup info-popup" id="dataInsightPopup" style="display: none;">
+                <h2>Data Insight</h2>
+                <div class="data-insight-container">
+                    <div class="data-insight-raw">
+                        <h3>Raw Data</h3>
+                        <table id="rawDataTable">
+                        
+                        </table>
+                    </div>
+                    <div class="data-insight-analysis">
+                        <h3>Data Analysis</h3>
+                        <table id="dataAnalysisTable">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Missing Value</td>
+                                </tr>
+                                <tr>
+                                    <td>Occurrences Value By Column</td>
+                                </tr>
+                                <tr>
+                                    <td>Unique Values</td>
+                                </tr>
+                                <tr>
+                                    <td>Data Type</td>
+                                </tr>
+                                <tr>
+                                    <td>Number of Rows</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>  
+
+            
+            
+            <section class="visual-popup" id="dataVisualizationPopup">
+                <h2>Data Visualization Workstation</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-item" id="dashboard1">
+                        <button class="adjust-button" id = "adjustBtn"><img src="adjust.png" alt="Adjust-icon"></button>
+                        <h3>Visualization 1</h3>
+                    </div>      
+                    <div class="dashboard-item" id="dashboard2">
+                        <button class="adjust-button" id="adjustBtn"><img src="adjust.png" alt="Adjust-icon"></button>
+                        <h3>Visualization 2</h3>
+                    </div>
+                    <div class="dashboard-item" id="dashboard3">
+                        <button class="adjust-button" id="adjustBtn"><img src="adjust.png" alt="Adjust-icon"></button>
+                        <h3>Visualization 3</h3>
+                    </div>
+                    <div class="dashboard-item" id="dashboard4">
+                        <button class="adjust-button" id="adjustBtn"><img src="adjust.png" alt="Adjust-icon"></button>
+                        <h3>Visualization 4</h3>
+                    </div>
+                    <div class="dashboard-item" id="dashboard5">
+                        <button class="adjust-button" id="adjustBtn"><img src="adjust.png" alt="Adjust-icon"></button>
+                        <h3>Visualization 5</h3>
+                    </div>
+                    <div class="dashboard-item" id="dashboard6">
+                        <button class="adjust-button" id="adjustBtn"><img src="adjust.png" alt="Adjust-icon"></button>
+                        <h3>Visualization 6</h3>
+                    </div>
+                </div>
+
+
+                <div class="adjust-menu" id="adjustMenu">
+                    <ul>
+                        <h1> Select a Chart</h1>
+                        <li>
+                            <img src="line.png" alt="line icon" class ="line_icon">
+                            Line Chart
+                            <ul class="submenu">
+                                <h1> Enter the axes:</h1>
+                                <li><label>Value of X-axis: <input type="text" id="lineX"></label></li>
+                                <li><label>Value of Y-axis: <input type="text" id="lineY"></label></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <img src="bar.png" alt="line icon" class ="line_icon">
+                            Bar Chart
+                            <ul class="submenu">
+                                <h1> Enter the axes:</h1>
+                                <li><label>Value of X-axis: <input type="text" id="lineX"></label></li>
+                                <li><label>Value of Y-axis: <input type="text" id="lineY"></label></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <img src="pie.png" alt="line icon" class ="line_icon">
+                            Pie Chart
+                            <ul class="submenu">
+                                <h1> Enter the axes:</h1>
+                                <li><label>Value of X-axis: <input type="text" id="lineX"></label></li>
+                                <li><label>Value of Y-axis: <input type="text" id="lineY"></label></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+            </section>            
+            
+            
+
+            <section class="autoAI-popup" id="autoAIPopup" style="display: none;">
+                <h2>Created a new automated machine learning experiment</h2>
+                <div class="data-model-selection">
+                <div class="form-group">
+                    <label for="data-name">Data Name<span style="color: rgb(255, 38, 0);"> *</span></label>
+                    <select name="experiment-name" id="experimentName">
+                      <option value="A">A</option>
+                      <option value="B">B</option>
+                      <option value="C">C</option>
+                      <option value="D">D</option>
+                    </select>
+                </div>
+                    <br>
+                <div class="form-group">
+                    <label for="model-name">Select a Training Model<span style="color: rgb(255, 38, 0);"> *</span></label>
+                    <select name="model-name" id="modelName">
+                        <option value="Linear Regression">Linear Regression</option>
+                        <option value="Logistic Regression">Logistic Regression</option>
+                        <option value="SGD">SGD</option>
+                        <option value="Multinomial Naive Bayes">Multinomial Naive Bayes</option>
+                        <option value="Bernoulli Naive Bayes">Bernoulli Naive Bayes</option>
+                        <option value="SVM">SVM</option>
+                        <option value="Linear SVM">Linear SVM</option>
+                        <option value="KNN">KNN</option>
+                        <option value="Decision Tree">Decision Tree</option>
+                        <option value="Random Forest">Random Forest</option>
+                        <option value="Extreme Random Trees">Extreme Random Trees</option>
+                        <option value="LightGBM">LightGBM</option>
+                        <option value="Gradient Boosting">Gradient Boosting</option>
+                        <option value="TensorFlow DNN">TensorFlow DNN</option>
+                        <option value="TensorFlow Linear Classifier">TensorFlow Linear Classifier</option>
+                        <option value="XGBoost Classifier">XGBoost Classifier</option>
+                      </select>
+                </div>
+                    <br>
+                <div class="content">
+                    <button id="hyperBtn" class ="hyper-button" >Adjust Hyper-parameter<span style="color: rgb(255, 38, 0);"> *</span></button>
+                </div>
+                <div class="cancel-start buttons">
+                    <button type="button" class="cancel-ai-button" id="cancelAIBtn">Cancel</button>
+                    <button onclick="showConfirmationPopup()" id="startAiBtn" class="start-ai-button">Start</button>
+                </div>
+                <div class = "next-ai-button"><button type="button" id="nextAIBtn">Next</button> </div>
+            </section>
+
+
+
+            <div class="overlay">
+                <section class="hyper-popup" id="hyperPopup" style="display: none;">
+                    <button class="exit-button" id="exitHyBtn"><img src="exit.png" alt="Data icon" class ="exit-icon"></button>
+                    <h2>Take a look before start training AI model on your data</h2>
+                    <p> Once you have imported the data, you can adjust the hyperparameters for the AI ​​model you want to use on your data</p>
+                    <div class="data-details">
+                        <img src="nameofdata.png" alt="Data icon" class ="data_icon">
+                        <div>Name of Data: <br> <span id="datasName">A</span></div>
+                        <img src="trainingmodel.jpg" alt="Model Icon" class = "model_icon">
+                        <div>Training Model: <br> <span id="modelsType">Linear Regression</span></div>
+                    </div>
+                    <div class="settings">
+                        <label><input type="radio" name="setting" value="default" id="defaultSetting" checked> Default Setting</label>
+                        <label><input type="radio" name="setting" value="advanced" id="advancedSetting"> Advanced Setting</label>
+                    </div>
+                    <div class="hyper-parameter">
+                        <h3>Preview Hyperparameters</h3>
+                        <h4>Displaying 6 of 6</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th class = "name">Name</th>
+                                        <th class = "value">Value<span style="color: rgb(255, 38, 0);"> *</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><img src="untick.png" alt="untickbox" class ="tick-box"></td>
+                                        <td>Train Total</td>
+                                        <td><input type="text" class="input-field" value=" 0.7" readonly></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="untick.png" alt="tickbox" class ="tick-box"></td>
+                                        <td>Test Total</td>
+                                        <td><input type="text" class="input-field" value="0.3" readonly></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="untick.png" alt="tickbox" class ="tick-box"></td>
+                                        <td>Num Trees</td>
+                                        <td><input type="text" class="input-field" value="1000" readonly></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="untick.png" alt="tickbox" class ="tick-box"></td>
+                                        <td>Impurity</td>
+                                        <td><input type="text" class="input-field" value="gini" readonly></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="untick.png" alt="tickbox" class ="tick-box"></td>
+                                        <td>Max Depth</td>
+                                        <td><input type="text" class="input-field" value="3" readonly></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="untick.png" alt="tickbox" class ="tick-box"></td>
+                                        <td>Max Bins</td>
+                                        <td><input type="text" class="input-field" value="30" readonly></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" id="restoreBtn" class = "restore-button">Restore</button>
+                        <button type="button" id="applyBtn" class = "apply-button">Apply</button>
+                    </div>
+                </section>
+            </div>
+            
+            
+        </main>
+        <footer>
+            <button type="button" id="cancelBtn">Cancel</button>
+            <button type="button" id="nextBtn">Next</button>
+            <button type="button" id="backBtn">Back</button>
+        </footer>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>

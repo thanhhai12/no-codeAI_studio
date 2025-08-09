@@ -1,0 +1,16 @@
+{
+    "name": "node-server",
+    "version": "1.0.0",
+    "description": "Node.js server for handling PostgreSQL queries",
+    "main": "server.js",
+    "scripts": {
+      "start": "node server.js"
+    },
+    "dependencies": {
+      "express": "^4.17.1",
+      "pg": "^8.7.1",
+      "cors": "^2.8.5",
+      "dotenv": "^10.0.0"
+    }
+  }
+  
